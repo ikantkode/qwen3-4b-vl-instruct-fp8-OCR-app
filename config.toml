@@ -1,0 +1,51 @@
+# vLLM Configuration File
+# This file can be used to override default vLLM settings
+
+[worker]
+# Worker multiprocess method
+multiproc_method = "spawn"
+
+[engine]
+# Maximum model length (context window)
+# Default: 8192, Max: 131072 for Qwen3-VL
+max_model_len = 8192
+
+# Maximum number of concurrent sequences
+max_num_seqs = 8
+
+# GPU memory utilization (fraction of total GPU memory)
+# Default: 0.85
+gpu_memory_utilization = 0.85
+
+# Data type for model computation
+# Options: auto, half, bfloat16, float16
+dtype = "float16"
+
+# KV cache data type (workaround for FP8 stability issues)
+# Options: auto, fp8, fp16
+kv_cache_dtype = "fp16"
+
+# Quantization method for weights
+# Options: awq, gptq, squeezellm, fp8
+quantization = "fp8"
+
+# Enable prefix caching (useful for repeated prompts)
+enable_prefix_caching = true
+
+# Trust remote code from HuggingFace models
+trust_remote_code = true
+
+# Disable logging of individual requests
+disable_log_requests = true
+
+[server]
+# Host address to bind to
+host = "0.0.0.0"
+
+# Port for the vLLM API server
+port = 8000
+
+# Monitoring
+# Enable prometheus metrics
+# enable_prometheus = true
+# prometheus_port = 9090
